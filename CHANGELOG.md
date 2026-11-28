@@ -11,6 +11,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.3.1] - 2026-11-28
+
+Standardize all skills to English default with configurable language support.
+
+### Changed
+
+- All skills (`kanban-task-breakdown`, `design-thinking`, `write-prd`, `render-mermaid-diagram`) now default to English (`en`).
+- Added `language` parameter (default: `"en"`) across skills, allowing users to configure output in any language (such as Vietnamese `vi`) while preserving technical identifiers (branch names, HTTP codes, API endpoints, WBS prefixes).
+- Updated `write-prd` templates (`prd-template-less.md`, `prd-template-normal.md`, `prd-template-fully.md`), checklists, and decomposition guides to English by default.
+- Updated `render-mermaid-diagram` starter template (`diagram-template.mmd`) and guidelines to English by default with Unicode/multilingual font support.
+- Rewrote `README.md` to reflect accurate skill parameters, realistic usage examples for all four skills, and updated installation commands for `buiandu/software-development-skill`.
+
+---
+
 ## [1.3.0] - 2026-11-28
 
 Bundles the new `render-mermaid-diagram` and `write-prd` skills.
