@@ -12,6 +12,10 @@ parameters:
     enum: ["less", "normal", "fully"]
     default: "normal"
     description: Controls output verbosity for generated tickets. "less" = condensed template, "normal" = standard template, "fully" = comprehensive template with detailed examples, edge cases, risk assessment, monitoring, and rollback plans.
+  - name: language
+    type: string
+    default: "en"
+    description: "Language for generated tickets and acceptance criteria (e.g. 'en', 'vi', 'ja'). Defaults to 'en' (English). If another language is requested, generate descriptions and acceptance criteria in that language while preserving technical terms (branch names, API endpoints, status codes)."
 ---
 
 # Skill: Work Breakdown Structure (WBS) & Standard Trello/Kanban Ticket Creation
@@ -99,7 +103,7 @@ Every card MUST follow this title format:
 
 When activated to break down work or generate Kanban tickets:
 
-1. **Read Parameters:** Check `detailed_mode` parameter (`less` | `normal` | `fully`, default: `normal`). Select corresponding template from `assets/`:
+1. **Read Parameters & Language:** Check `detailed_mode` parameter (`less` | `normal` | `fully`, default: `normal`) and `language` parameter (default: `en`). If the user specifies another language (e.g. `vi` or asks in Vietnamese), generate card descriptions, goals, and acceptance criteria in that language while preserving technical identifiers (branch names, API paths, HTTP codes). Select corresponding template from `assets/`:
    - `less` → `card-template-less.md`
    - `normal` → `card-template-normal.md`
    - `fully` → `card-template-fully.md`

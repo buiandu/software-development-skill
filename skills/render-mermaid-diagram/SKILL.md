@@ -1,6 +1,6 @@
 ---
 name: render-mermaid-diagram
-description: Use when creating, converting, or exporting Mermaid diagrams (.mmd, .mermaid, or fenced mermaid blocks in Markdown) to SVG or PNG images, or when fixing blurry PNGs, broken Vietnamese fonts, clipping, or headless browser sandbox errors in mermaid-cli.
+description: Use when creating, converting, or exporting Mermaid diagrams (.mmd, .mermaid, or fenced mermaid blocks in Markdown) to SVG or PNG images, or when fixing blurry PNGs, broken Unicode/multilingual fonts, clipping, or headless browser sandbox errors in mermaid-cli.
 license: MIT
 compatibility: Compatible with all agents adhering to the Agent Skills specification (Claude Code, Cursor, OpenCode, GitHub Copilot, Codex, etc.)
 metadata:
@@ -29,18 +29,22 @@ parameters:
     type: integer
     default: 3
     description: PNG resolution multiplier (1-4). Use 2 for inline docs, 3-4 for slides and print.
+  - name: language
+    type: string
+    default: "en"
+    description: "Language for diagram text and node labels when authoring new diagrams (e.g. 'en', 'vi', 'ja'). Defaults to 'en' (English). If another language is requested, generate node labels and annotations in that language."
 ---
 
 # Render Mermaid Diagrams (SVG & PNG)
 
-Render `.mmd`/`.mermaid` files, fenced `mermaid` blocks inside Markdown, or newly authored diagrams to crisp SVG and PNG images using open-source `@mermaid-js/mermaid-cli` (`mmdc`) with preconfigured Vietnamese-safe fonts, high-DPI scaling, and automatic Chromium sandbox fallback.
+Render `.mmd`/`.mermaid` files, fenced `mermaid` blocks inside Markdown, or newly authored diagrams to crisp SVG and PNG images using open-source `@mermaid-js/mermaid-cli` (`mmdc`) with preconfigured Unicode/multilingual font support, high-DPI scaling, and automatic Chromium sandbox fallback.
 
 ## When to Use
 
 - Converting `.mmd` or `.mermaid` files into `.svg` and/or high-DPI `.png` assets.
 - Extracting and rendering all `mermaid` code blocks from a `.md` document into standalone image files.
 - Authoring a new diagram from a user description and exporting publication-ready SVG/PNG outputs.
-- Fixing blurry `1x` PNG exports, uneven Vietnamese diacritics, missing `<foreignObject>` text, or Puppeteer sandbox errors.
+- Fixing blurry `1x` PNG exports, uneven diacritics, missing `<foreignObject>` text, or Puppeteer sandbox errors.
 
 **When NOT to Use:** Editing non-Mermaid diagram formats (Graphviz `.dot`, PlantUML, Excalidraw) or embedding live Mermaid code blocks directly in Markdown without image export.
 
@@ -56,11 +60,12 @@ Render `.mmd`/`.mermaid` files, fenced `mermaid` blocks inside Markdown, or newl
 | [assets/diagram-template.mmd](assets/diagram-template.mmd) | Starter `.mmd` template preconfigured with the 8 semantic `classDef` styles |
 | [references/diagram-guidelines.md](references/diagram-guidelines.md) | Modern Engineering visual style, 8-color semantic palette (Light & Dark), and autonomous decision matrix |
 | [references/mermaid-cli-options.md](references/mermaid-cli-options.md) | Scale/DPI presets, theme + background pairing, sizing, SVG portability, troubleshooting |
-| [references/diagram-authoring-guide.md](references/diagram-authoring-guide.md) | Diagram selection, syntax traps, Vietnamese quoting rules, layout tips |
+| [references/diagram-authoring-guide.md](references/diagram-authoring-guide.md) | Diagram selection, syntax traps, Unicode quoting rules, layout tips |
 
 ## Execution Workflow
 
-1. **Determine the input source:**
+1. **Determine the input source & language:**
+   - **Language handling:** Default is English (`en`). If user specifies another language (such as Vietnamese `vi`), author all node labels and descriptions in that language while preserving ASCII node IDs.
    - **Existing `.mmd`/`.mermaid` file:** Use it directly.
    - **Existing `.md` file:** Pass the `.md` file to the wrapper script; it extracts each `mermaid` block and names outputs sequentially by nearest heading (`01-section-slug.svg`, `01-section-slug.png`).
    - **User description (no file yet):** Consult [references/diagram-authoring-guide.md](references/diagram-authoring-guide.md), write a `.mmd` file using ASCII node IDs and double-quoted labels using [assets/diagram-template.mmd](assets/diagram-template.mmd) as a starter, then render it.
@@ -88,7 +93,7 @@ Render `.mmd`/`.mermaid` files, fenced `mermaid` blocks inside Markdown, or newl
 
 ## Example
 
-Author and render a Vietnamese flowchart to `diagrams/auth-flow.svg` and crisp `3x` transparent `diagrams/auth-flow.png`:
+Author and render a flowchart to `diagrams/auth-flow.svg` and crisp `3x` transparent `diagrams/auth-flow.png`:
 
 ```bash
 node skills/render-mermaid-diagram/scripts/render-mermaid.mjs \
@@ -106,6 +111,6 @@ node skills/render-mermaid-diagram/scripts/render-mermaid.mjs \
 | --- | --- | --- |
 | Converting Mermaid SVG to PNG via `rsvg-convert` | Mermaid uses `<foreignObject>` HTML labels; `rsvg-convert` drops all text | Render PNG directly via `mmdc` / `render-mermaid.mjs` |
 | Omitting `-s` / `--scale` for PNG | `mmdc` defaults to `1x`, producing blurry text on slides/Retina | Use `-s 2` to `-s 4` (script defaults to `3`) |
-| Using default `Recursive Variable` font with Vietnamese | Causes mixed glyph fallback and adds ~160 KB `@font-face` bloat per SVG | Use [assets/mermaid-config.json](assets/mermaid-config.json) with `"Noto Sans"` |
+| Using default `Recursive Variable` font with multilingual characters | Causes mixed glyph fallback and adds ~160 KB `@font-face` bloat per SVG | Use [assets/mermaid-config.json](assets/mermaid-config.json) with Inter / Noto Sans |
 | Unquoted parentheses or colons in node labels | `A[Service (v2)]` fails Mermaid parser | Always quote labels: `A["Service (v2)"]` |
 | Assuming `mmdc -i doc.md` stdout paths are exact | `mmdc` prints `./file-1.svg` omitting the output directory prefix | Use `render-mermaid.mjs` for accurate paths and heading-based names |

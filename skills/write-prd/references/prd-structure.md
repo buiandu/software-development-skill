@@ -184,7 +184,7 @@ retention, privacy, volume, latency, and observability.
 
 - **Purpose:** Point to the next step without doing it.
 - **Ask:** Who breaks this into tasks, and with which skill?
-- **Good:** "Breakdown công việc: dùng skill `kanban-task-breakdown`."
+- **Good:** "Task breakdown: use skill `kanban-task-breakdown`."
 - **Mistake:** A task list, estimate, or branch name inside the PRD.
 
 ## Testability Rules

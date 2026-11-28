@@ -84,8 +84,7 @@ silently ignored.
 
 ## Delivery
 
-- [ ] Output language matches the user. Pass: Vietnamese by default;
-  another language only when requested.
+- [ ] Output language matches the user. Pass: English by default; another language (such as Vietnamese) when requested.
 - [ ] Filename is requested before writing. Pass: no file is created
   until the user names it.
 - [ ] Overwrite is confirmed. Pass: an existing target is not replaced

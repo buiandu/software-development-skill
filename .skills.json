@@ -7,22 +7,22 @@
     {
       "name": "kanban-task-breakdown",
       "path": "skills/kanban-task-breakdown",
-      "description": "Break down features into standardized Trello/Kanban tickets using WBS principles, 7-component card structure, and status workflows. Supports detailed_mode parameter (less|normal|fully) for output verbosity control."
+      "description": "Break down features into standardized Trello/Kanban tickets using WBS principles, 7-component card structure, and status workflows. Supports detailed_mode (less|normal|fully) and configurable language."
     },
     {
       "name": "design-thinking",
       "path": "skills/design-thinking",
-      "description": "Facilitate the 5-step Design Thinking process (Empathize, Define, Ideate, Prototype, Test) to guide users from a vague problem to a validated solution. Step-by-step facilitation for beginners and experts across any domain, with HMW, SCAMPER, and Feedback Matrix frameworks."
+      "description": "Facilitate the 5-step Design Thinking process (Empathize, Define, Ideate, Prototype, Test) to guide users from a vague problem to a validated solution with HMW, SCAMPER, Feedback Matrix frameworks, and configurable language."
     },
     {
       "name": "write-prd",
       "path": "skills/write-prd",
-      "description": "Guide the user in writing a mini PRD for a feature or epic with target persona, objective, success metrics, key capabilities, business rules, Definition of Done, test criteria, UI/UX, and data/integration needs. Supports detailed_mode (less|normal|fully)."
+      "description": "Guide the user in writing a structured Product Requirement Document (mini PRD) for a feature or epic with target persona, objective, success metrics, key capabilities, business rules, Definition of Done, test criteria, UI/UX, and data/integration needs. Supports detailed_mode (less|normal|fully) and configurable language."
     },
     {
       "name": "render-mermaid-diagram",
       "path": "skills/render-mermaid-diagram",
-      "description": "Render standalone .mmd/.mermaid files, fenced mermaid blocks in Markdown, or newly authored diagrams into SVG and high-DPI PNG images using open-source @mermaid-js/mermaid-cli with Vietnamese-safe fonts and sandbox fallback."
+      "description": "Render standalone .mmd/.mermaid files, fenced mermaid blocks in Markdown, or newly authored diagrams into SVG and high-DPI PNG images using open-source @mermaid-js/mermaid-cli with Modern Engineering themes and sandbox fallback."
     }
   ]
 }

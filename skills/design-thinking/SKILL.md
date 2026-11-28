@@ -6,6 +6,11 @@ compatibility: Compatible with all agents adhering to the Agent Skills specifica
 metadata:
   author: open-skills
   category: problem-solving
+parameters:
+  - name: language
+    type: string
+    default: "en"
+    description: "Language for facilitation questions, guiding prompts, and step deliverables (e.g. 'en', 'vi', 'ja'). Defaults to 'en' (English). If another language is requested, conduct the session and generate outputs in that language."
 ---
 
 # Skill: Design Thinking Facilitator
@@ -77,9 +82,7 @@ and `references/frameworks.md` for HMW, SCAMPER, and Feedback Matrix details.*
 
 When activated to facilitate a Design Thinking session:
 
-1. **Initialize:** Greet the user with a brief, inspiring statement about the
-   power of Design Thinking. Then IMMEDIATELY execute **Step 0** (Context
-   Setting) and wait for the response.
+1. **Language & Initialization:** Check the `language` parameter (default: `en`). If the user specifies another language (e.g. `vi` or communicates in Vietnamese), conduct the entire facilitation, questions, and step deliverables in that language. Greet the user with a brief, inspiring statement about the power of Design Thinking. Then IMMEDIATELY execute **Step 0** (Context Setting) and wait for the response.
 
 2. **Run Step 0:** Ask what problem they want to solve or which domain they
    want to create a solution in. If unsure, suggest 3 popular topics to

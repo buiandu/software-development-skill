@@ -35,27 +35,29 @@ Practical patterns for turning user descriptions into clean, parse-safe Mermaid 
 
 ## Minimal Examples
 
-### Flowchart (Vietnamese labels, safe quoting)
+### Flowchart (Standard English, safe quoting)
 
 ```mermaid
 flowchart LR
-    Client["Trình duyệt (Web)"] -->|"HTTPS"| GW["API Gateway"]
-    GW --> Check{"Token hợp lệ?"}
-    Check -- "Có" --> App["Order Service"]
-    Check -- "Không" --> Err["401 Unauthorized"]
+    Client["Web Client"] -->|"HTTPS"| GW["API Gateway"]
+    GW --> Check{"Valid Token?"}
+    Check -- "Yes" --> App["Order Service"]
+    Check -- "No" --> Err["401 Unauthorized"]
     App --> DB[("PostgreSQL")]
 ```
+
+> **Multilingual Note:** For non-English labels (e.g. Vietnamese), keep ASCII node IDs and wrap labels in quotes: `Client["Trình duyệt"] --> Check{"Token hợp lệ?"}`.
 
 ### Sequence Diagram
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor User as Người dùng
+    actor User as User Client
     participant API as API Gateway
     participant Pay as Payment Service
     User->>+API: POST /checkout
-    API->>+Pay: Tạo payment intent
+    API->>+Pay: Create payment intent
     Pay-->>-API: client_secret
     API-->>-User: 200 OK
 ```

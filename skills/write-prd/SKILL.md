@@ -12,6 +12,10 @@ parameters:
     enum: ["less", "normal", "fully"]
     default: "less"
     description: Controls PRD verbosity. "less" = requested mini PRD, "normal" = adds assumptions, edge cases, UI states, and data contracts, "fully" = adds risks, rollout, analytics, non-functional requirements, traceability, and sign-off.
+  - name: language
+    type: string
+    default: "en"
+    description: "Language for the PRD content and headings (e.g. 'en', 'vi', 'ja'). Defaults to 'en' (English). If another language is requested, generate all PRD sections and headings in that language."
 ---
 
 # Skill: PRD Feature Brief Generator
@@ -22,7 +26,7 @@ and QA teams.
 
 ## Summary
 
-This skill turns a raw feature idea into a Vietnamese-first mini PRD at
+This skill turns a raw feature idea into a structured mini PRD at
 epic and feature scope. It separates business intent from implementation,
 makes success and acceptance measurable, and stops at capabilities so the
 next step can break work into tasks without re-reading the whole product
@@ -47,7 +51,7 @@ Trigger this skill when the user asks to:
 | `fully` | [assets/prd-template-fully.md](assets/prd-template-fully.md) | Risks, rollout/rollback, analytics, NFRs, traceability, sign-off |
 
 - Default output path: `docs/prd/<slug>.md`.
-- Default language: Vietnamese, with bilingual headings.
+- Default language: English (`en`). Configurable via `language` parameter or user prompt.
 - Reference documents: [references/prd-structure.md](references/prd-structure.md),
   [references/capability-decomposition.md](references/capability-decomposition.md),
   [references/quality-checklist.md](references/quality-checklist.md).
@@ -61,13 +65,15 @@ Trigger this skill when the user asks to:
    is unknown, record an assumption or `TBD (owner: <role>)`.
 3. **Ask at most two clarifying questions** in one turn, and only when the
    answer changes the PRD. Otherwise draft with labeled assumptions.
-4. **Use Vietnamese by default.** Match another language only when the user
-   asks for it.
+4. **Use English by default.** Match another language when selected via the
+   `language` parameter (e.g., `vi` for Vietnamese) or requested by the user.
 5. **Ask for the filename before writing.** Show the full Markdown draft
    first, then ask for corrections and the target filename in the same
    turn.
 6. **NEVER overwrite an existing file without explicit confirmation.**
-   A repeated path or "lưu lại" is not confirmation. Ask a separate
+   A repeated path or "save" is not confirmation. Ask a separate
+   yes/no question and wait for the next user turn; offer to rename
+   instead.
    yes/no question and wait for the next user turn; offer to rename
    instead.
 7. **Use only the selected level's template.** Do not silently upgrade or
@@ -77,8 +83,7 @@ Trigger this skill when the user asks to:
 
 ## Execution Workflow
 
-1. **Select the mode.** Resolve `detailed_mode` with the rules below, then
-   read only the matching template from `assets/`.
+1. **Select mode & language.** Resolve `detailed_mode` and `language` (default: `en`). If another language (such as Vietnamese `vi`) is selected or requested by the user, translate/localize all generated headings and content into that language. Read only the matching template from `assets/`.
 2. **Analyze the request.** Identify the epic, its users, and the change in
    behavior. If the persona or the success metric is missing and the answer
    would change the PRD, ask at most two questions. At `less`, record
@@ -113,7 +118,7 @@ Trigger this skill when the user asks to:
 ## Mode Selection
 
 1. An explicit `detailed_mode` parameter wins.
-2. "PRD mini", "brief", or "ngắn gọn" selects `less`.
+2. "PRD mini", "brief", or "concise" (or "ngắn gọn") selects `less`.
 3. "Detailed" or "comprehensive" selects `fully`.
 4. Otherwise select `less` and state the selected level in one line.
 
@@ -121,7 +126,7 @@ Never silently upgrade a level.
 
 ## Filename and Write Safety
 
-- Ask: `Lưu PRD vào file nào? Gợi ý: docs/prd/<slug>.md`.
+- Ask: `Where should this PRD be saved? Suggested: docs/prd/<slug>.md` (or localized if in another language).
 - A bare name such as `checkout-v2` resolves to
   `docs/prd/checkout-v2.md`.
 - Append `.md` when the chosen path has no extension; keep an explicit
@@ -129,7 +134,7 @@ Never silently upgrade a level.
 - Create missing parent directories, then write with the file tool.
 - If the target exists, ask whether to overwrite or choose another name.
   Replace it only after an explicit yes in the next user turn. A filename
-  in the request, a repeated save command, or "lưu lại" is not overwrite
+  in the request, a repeated save command, or "save" / "lưu lại" is not overwrite
   confirmation; ask a separate yes/no question and wait.
 - If the user wants to see the PRD without a file, print the Markdown and
   skip writing.
