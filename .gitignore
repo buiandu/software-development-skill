@@ -1,4 +1,5 @@
 # Agent coding assistant files (local-only, not shared)
+.agents/
 .claude/
 CLAUDE.md
 AGENTS.md
