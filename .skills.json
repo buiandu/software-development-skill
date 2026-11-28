@@ -18,6 +18,11 @@
       "name": "write-prd",
       "path": "skills/write-prd",
       "description": "Guide the user in writing a mini PRD for a feature or epic with target persona, objective, success metrics, key capabilities, business rules, Definition of Done, test criteria, UI/UX, and data/integration needs. Supports detailed_mode (less|normal|fully)."
+    },
+    {
+      "name": "render-mermaid-diagram",
+      "path": "skills/render-mermaid-diagram",
+      "description": "Render standalone .mmd/.mermaid files, fenced mermaid blocks in Markdown, or newly authored diagrams into SVG and high-DPI PNG images using open-source @mermaid-js/mermaid-cli with Vietnamese-safe fonts and sandbox fallback."
     }
   ]
 }

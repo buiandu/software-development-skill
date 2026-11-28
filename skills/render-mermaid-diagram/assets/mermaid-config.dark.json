@@ -1,0 +1,66 @@
+{
+  "theme": "base",
+  "look": "classic",
+  "themeVariables": {
+    "fontFamily": "\"Inter\", \"Noto Sans\", ui-sans-serif, system-ui, -apple-system, sans-serif",
+    "fontSize": "14px",
+
+    "background": "#0F172A",
+    "mainBkg": "#1E293B",
+    "primaryColor": "#1E293B",
+    "primaryTextColor": "#F8FAFC",
+    "primaryBorderColor": "#334155",
+
+    "secondaryColor": "#172554",
+    "secondaryTextColor": "#93C5FD",
+    "secondaryBorderColor": "#3B82F6",
+
+    "tertiaryColor": "#0F172A",
+    "tertiaryTextColor": "#94A3B8",
+    "tertiaryBorderColor": "#334155",
+
+    "lineColor": "#64748B",
+    "textColor": "#F1F5F9",
+    "edgeLabelBackground": "#0F172A",
+
+    "clusterBkg": "#1E293B",
+    "clusterBorder": "#334155",
+
+    "actorBkg": "#1E293B",
+    "actorBorder": "#334155",
+    "actorTextColor": "#F8FAFC",
+    "actorLineColor": "#64748B",
+
+    "signalColor": "#94A3B8",
+    "signalTextColor": "#F1F5F9",
+    "labelBoxBkgColor": "#1E293B",
+    "labelBoxBorderColor": "#334155",
+    "labelTextColor": "#F1F5F9",
+
+    "noteBkgColor": "#451A03",
+    "noteBorderColor": "#B45309",
+    "noteTextColor": "#FDE68A",
+
+    "activationBkgColor": "#1E3A8A",
+    "activationBorderColor": "#60A5FA",
+
+    "sequenceNumberColor": "#0F172A"
+  },
+  "flowchart": {
+    "curve": "basis",
+    "nodeSpacing": 45,
+    "rankSpacing": 60,
+    "padding": 20,
+    "htmlLabels": true,
+    "useMaxWidth": true
+  },
+  "sequence": {
+    "diagramMarginX": 30,
+    "diagramMarginY": 20,
+    "actorMargin": 60,
+    "messageMargin": 40,
+    "noteMargin": 15,
+    "mirrorActors": false,
+    "useMaxWidth": true
+  }
+}

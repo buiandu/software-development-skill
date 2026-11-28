@@ -14,6 +14,7 @@ A collection of open [Agent Skills](https://agentskills.io) compliant capabiliti
 | **`kanban-task-breakdown`** | Break down features into standardized Trello/Kanban tickets using Work Breakdown Structure (WBS) principles, 7-component card structure, and status workflows. | `skills/kanban-task-breakdown` |
 | **`design-thinking`** | Facilitate the 5-step Design Thinking process (Empathize, Define, Ideate, Prototype, Test) to guide users from a vague problem to a validated solution, using HMW, SCAMPER, and Feedback Matrix frameworks. | `skills/design-thinking` |
 | **`write-prd`** | Guide the user in writing a mini PRD for a feature or epic, covering persona, objective, success metrics, capabilities, business rules, DoD, test criteria, UI/UX, and data needs. Supports `detailed_mode` (`less`, `normal`, `fully`). | `skills/write-prd` |
+| **`render-mermaid-diagram`** | Render `.mmd`/`.mermaid` files, fenced `mermaid` blocks in Markdown, or newly authored diagrams to SVG and high-DPI PNG via open-source `@mermaid-js/mermaid-cli`. | `skills/render-mermaid-diagram` |
 
 ---
 
@@ -146,16 +147,27 @@ software-development-helper-skills/
 │   │       ├── user-persona-template.md     # Step 1 output (Persona + Pain Points)
 │   │       ├── hmw-statement-template.md    # Step 2 output (Core Problem Statement)
 │   │       └── feedback-matrix-template.md  # Step 5 output (Feedback Matrix + Next Action)
-│   └── write-prd/                    # Skill: Mini PRD writer (epic/feature scope)
-│       ├── SKILL.md                  # Core instructions, mode rules, filename safety
-│       ├── references/               # In-depth guidance (loaded on demand)
-│       │   ├── prd-structure.md      # Section purpose, prompts, examples, mistakes
-│       │   ├── capability-decomposition.md  # Vertical slicing and task boundary
-│       │   └── quality-checklist.md  # Pre-output acceptance gate
-│       └── assets/                   # Copy-paste PRD templates
-│           ├── prd-template-less.md     # Mini PRD (default)
-│           ├── prd-template-normal.md   # Adds assumptions, edge cases, data contracts
-│           └── prd-template-fully.md    # Adds risks, rollout, analytics, NFR, sign-off
+│   ├── write-prd/                    # Skill: Mini PRD writer (epic/feature scope)
+│   │   ├── SKILL.md                  # Core instructions, mode rules, filename safety
+│   │   ├── references/               # In-depth guidance (loaded on demand)
+│   │   │   ├── prd-structure.md      # Section purpose, prompts, examples, mistakes
+│   │   │   ├── capability-decomposition.md  # Vertical slicing and task boundary
+│   │   │   └── quality-checklist.md  # Pre-output acceptance gate
+│   │   └── assets/                   # Copy-paste PRD templates
+│   │       ├── prd-template-less.md     # Mini PRD (default)
+│   │       ├── prd-template-normal.md   # Adds assumptions, edge cases, data contracts
+│   │       └── prd-template-fully.md    # Adds risks, rollout, analytics, NFR, sign-off
+│   └── render-mermaid-diagram/       # Skill: Render Mermaid diagrams to SVG & PNG
+│       ├── SKILL.md                  # Core workflow, parameters, common mistakes
+│       ├── scripts/                  # Reusable rendering wrapper
+│       │   └── render-mermaid.mjs    # Wrapper over mmdc with Markdown extraction & retry
+│       ├── references/               # In-depth guides (loaded on demand)
+│       │   ├── mermaid-cli-options.md     # Scale, themes, fonts, sandbox troubleshooting
+│       │   └── diagram-authoring-guide.md # Syntax traps, quoting rules, diagram types
+│       └── assets/                   # Configs & starter template
+│           ├── mermaid-config.json   # Vietnamese-safe font stack & layout defaults
+│           ├── puppeteer-config.json # Chromium --no-sandbox fallback config
+│           └── diagram-template.mmd  # Starter .mmd template with safe quoting
 ├── .skills.json                      # Ecosystem package manifest
 ├── CHANGELOG.md                      # Release history and version tracking
 ├── CONTRIBUTING.md                   # Contribution guidelines

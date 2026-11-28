@@ -1,0 +1,59 @@
+/* Modern Engineering Theme CSS for Mermaid.js */
+
+/* Typography */
+.nodeLabel {
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.edgeLabel {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.cluster-label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Node styling */
+.node rect {
+  rx: 8px;
+  ry: 8px;
+  stroke-width: 1.5px;
+}
+
+/* Subgraph styling */
+.cluster rect {
+  rx: 12px;
+  ry: 12px;
+  stroke-width: 1px;
+  stroke-dasharray: 5 4;
+}
+
+/* Connections */
+.flowchart-link {
+  stroke-width: 1.5px;
+}
+
+/* Sequence diagram styling */
+.actor {
+  rx: 6px;
+  ry: 6px;
+}
+
+.messageText {
+  font-size: 13px;
+}
+
+.note {
+  rx: 6px;
+  ry: 6px;
+}
+
+/* Remove unnecessary default heavy filters/drop-shadows */
+.node,
+.cluster,
+.actor {
+  filter: none;
+}

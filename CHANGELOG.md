@@ -11,6 +11,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- New `render-mermaid-diagram` skill: renders `.mmd`/`.mermaid` files,
+  fenced `mermaid` blocks inside Markdown, and newly authored diagrams to
+  SVG and high-DPI PNG using open-source `@mermaid-js/mermaid-cli`.
+  - `SKILL.md` with parameters (`format`, `mode`, `theme`, `background`,
+    `scale`), execution workflow, and autonomous decision matrix.
+  - `scripts/render-mermaid.mjs` zero-dependency Node wrapper with
+    preset `--mode` (`light`, `dark`, `transparent`), Markdown heading-based
+    block extraction, PNG/SVG inspection, and automatic Chromium sandbox fallback.
+  - `assets/mermaid-config.json` and `assets/mermaid-config.dark.json` (Modern
+    Engineering theme), `assets/mermaid.theme.css` (custom rounded styling),
+    `assets/puppeteer-config.json`, and `assets/diagram-template.mmd`.
+  - `references/diagram-guidelines.md` (Modern Engineering visual style, 8-color
+    semantic palette, and agent decision tree), `references/mermaid-cli-options.md`,
+    and `references/diagram-authoring-guide.md`.
+
 - New `write-prd` skill: guides users from a raw feature idea to a
   Vietnamese-first mini PRD at epic/feature scope.
   - `SKILL.md` with mode selection, nine-step workflow, validation rules,
