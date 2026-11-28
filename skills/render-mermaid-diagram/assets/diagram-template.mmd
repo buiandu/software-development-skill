@@ -1,0 +1,28 @@
+flowchart LR
+    Client["Trình duyệt (Web)"] --> GW["API Gateway"]
+    GW --> Auth{"Xác thực JWT?"}
+
+    subgraph Core["Xử lý nghiệp vụ"]
+        direction TB
+        Service["Order Service"]
+        DB[("PostgreSQL")]
+        Service --> DB
+    end
+
+    Auth -->|"Hợp lệ"| Service
+    Auth -->|"Không hợp lệ"| Err["401 Unauthorized"]
+
+    classDef api fill:#DBEAFE,stroke:#2563EB,color:#1E40AF,stroke-width:1.5px
+    classDef db fill:#CFFAFE,stroke:#0891B2,color:#155E75,stroke-width:1.5px
+    classDef worker fill:#DCFCE7,stroke:#16A34A,color:#166534,stroke-width:1.5px
+    classDef provider fill:#F3E8FF,stroke:#9333EA,color:#6B21A8,stroke-width:1.5px
+    classDef client fill:#FEF3C7,stroke:#D97706,color:#92400E,stroke-width:1.5px
+    classDef error fill:#FEE2E2,stroke:#DC2626,color:#991B1B,stroke-width:1.5px
+    classDef warning fill:#FFEDD5,stroke:#EA580C,color:#9A3412,stroke-width:1.5px
+    classDef neutral fill:#F1F5F9,stroke:#94A3B8,color:#475569,stroke-width:1.5px
+
+    class GW api
+    class DB db
+    class Service worker
+    class Client client
+    class Err error
