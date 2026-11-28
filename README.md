@@ -56,7 +56,7 @@ which release you installed, compare your copy against the latest tag; to
 pin one specific release, install from its tag path:
 
 ```bash
-npx skills add <owner>/<repo>/tree/v1.2.0/skills/<skill>
+npx skills add <owner>/<repo>/tree/v1.3.0/skills/<skill>
 ```
 
 ### 1. Updating Project Skills

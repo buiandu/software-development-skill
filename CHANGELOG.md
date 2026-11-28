@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+---
+
+## [1.3.0] - 2026-11-28
+
+Bundles the new `render-mermaid-diagram` and `write-prd` skills.
+
 ### Added
 
 - New `render-mermaid-diagram` skill: renders `.mmd`/`.mermaid` files,
