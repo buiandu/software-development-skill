@@ -480,4 +480,3 @@ Unicode emojis work out of the box in **all** Mermaid diagram types (Flowchart, 
 | **Architecture** | `service app(server)[⚙️ API Node]` |
 | **Sequence** | `Client->>Server: 🔐 Auth Request` |
 | **State** | `[*] --> 🟡 Pending --> 🟢 Active --> 🔴 Suspended` |
-
