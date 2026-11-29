@@ -101,3 +101,18 @@ Lưới tương ứng: cột 1 là `web`, cột 2 là `gateway`, cột 3 là `co
 - [ ] `{group}` chỉ dùng khi thật sự muốn nối vào viền group
 - [ ] Mọi service đều có ít nhất 1 edge (không có node mồ côi)
 - [ ] Sơ đồ ≤ ~12 node, nếu hơn thì tách
+
+## 9. Các bẫy layout thực tế & Cách khắc phục
+
+1. **Khung Group đè lên Group khác (Bounding Box Overlapping)**:
+   - **Nguyên nhân**: Các node của cùng một group bị đẩy sang các cột cách xa nhau, khiến bounding box của group phải giãn to và đè lên group khác.
+   - **Giải pháp**: Mỗi group/tier nên gom trọn vào một cột (hoặc khối liền kề).
+2. **Ràng buộc vị trí mâu thuẫn**:
+   - **Nguyên nhân**: Một node vừa bị bắt nằm ngang với node A (`A:R --> L:X`), vừa bị bắt nằm dọc với node B (`B:T --> B:X`) ở hàng khác.
+   - **Giải pháp**: Luôn ưu tiên nối ngang hàng đồng cấp; nếu cần chia sẻ tài nguyên thì chia qua junction.
+3. **Dịch vụ bên ngoài bị lọt vào khung VPC**:
+   - **Nguyên nhân**: Đặt service ngoài ngay dưới node trong VPC khiến bounding box của VPC bao trùm luôn service đó.
+   - **Giải pháp**: Đẩy service ngoài xuống hàng riêng hẳn bên dưới và nối vào qua một junction trung gian.
+4. **Dây dọc xuyên qua nhãn của Service**:
+   - **Hạn chế của Mermaid**: Dây đi ra từ cạnh `T` hoặc `B` có thể đi qua vùng chữ của label.
+   - **Giải pháp**: Rút ngắn text label (ví dụ `[Order Svc]` thay vì `[Order Processing Service]`), ưu tiên dây ngang (`L`/`R`), hạn chế dây dọc khi không cần thiết.

@@ -1,0 +1,45 @@
+architecture-beta
+    %% 1. Groups
+    group client_tier(logos:chrome)[Client & Partner Channels]
+    group vpc(logos:aws)[Amazon Web Services VPC]
+    group edge_tier(logos:nginx)[Edge & Gateway Tier] in vpc
+    group app_tier(logos:docker-icon)[Core Microservices Tier] in vpc
+    group data_tier(database)[Data & Message Storage] in vpc
+    group ext_tier(logos:stripe)[External Payment Gateways]
+
+    %% 2. Services & Junctions
+    service web(logos:react)[Web & Mobile Client] in client_tier
+
+    junction router in edge_tier
+    service gateway(logos:kong-icon)[Kong API Gateway] in edge_tier
+    junction j_pay in edge_tier
+
+    service inventory_svc(logos:java)[Inventory Service] in app_tier
+    service order_svc(logos:go)[Order Service] in app_tier
+    service worker(logos:nodejs-icon)[Event Consumer Worker] in app_tier
+
+    service cache(logos:redis)[Redis Cache Cluster] in data_tier
+    service db(logos:postgresql)[Aurora PostgreSQL DB] in data_tier
+    service kafka(logos:kafka-icon)[Kafka Event Mesh] in data_tier
+
+    service payment(logos:stripe)[Stripe Checkout API] in ext_tier
+
+    %% 3. Cột 1 -> 2: Client vào Gateway
+    web:R --> L:gateway
+
+    %% 4. Cột 2 -> 3: Gateway tỏa ra microservices
+    gateway:T -- B:router
+    router:R --> L:inventory_svc
+    gateway:R --> L:order_svc
+
+    %% 5. Cột 3 -> 4: Service ra Data tier (ngang hàng)
+    inventory_svc:R --> L:cache
+    order_svc:R --> L:db
+
+    %% 6. Async: trên -> dưới
+    order_svc:B --> T:worker
+    worker:R --> L:kafka
+
+    %% 7. Webhook từ Stripe (dưới -> lên, qua junction)
+    payment:T -- B:j_pay
+    j_pay:T --> B:gateway
