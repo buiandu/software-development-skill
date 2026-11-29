@@ -65,7 +65,7 @@ npx skills add buiandu/software-development-skill -g
 Releases are marked with `vX.Y.Z` git tags and a GitHub Release. To check which release you installed, compare your copy against the latest tag; to pin one specific release, install from its tag path:
 
 ```bash
-npx skills add buiandu/software-development-skill/tree/v1.3.1/skills/<skill>
+npx skills add buiandu/software-development-skill/tree/v1.3.2/skills/<skill>
 ```
 
 ### 1. Updating Project Skills

@@ -11,6 +11,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.3.2] - 2026-11-30
+
+Advanced `architecture-beta` grid layout authoring rules, Iconify icon pack integration, and English standardization.
+
+### Added
+
+- `architecture-beta` comprehensive 9-point rulebook (`skills/render-mermaid-diagram/references/architecture-beta-guide.md`) covering declaration ordering, the grid coordinate mental model, cardinal port pinning, router junction fan-out/fan-in, the `{group}` perimeter modifier, and 4 practical layout troubleshooting traps.
+- First-class Iconify ecosystem integration in `render-mermaid.mjs` via `--icon-pack-urls` and `--icon-packs` CLI flags, supporting dynamic CDN fetching (e.g. `@iconify-json/logos`, AWS, GCP, Azure, Docker, Kubernetes, database logos) without requiring local npm installations.
+- Canonical starter architecture template (`skills/render-mermaid-diagram/assets/architecture-template.mmd`) implementing a clean 4-column $\times$ 2-row grid.
+- Production-grade distributed e-commerce microservices example diagram with pre-rendered SVG and high-DPI PNG in `docs/diagrams/`.
+
+### Changed
+
+- Expanded `skills/render-mermaid-diagram/references/diagram-authoring-guide.md` with multi-diagram selection (Flowchart, Architecture, Sequence, State, ER, Class), connection cheat sheets, grouping semantics, and icon guidelines.
+- Standardized all architecture guides, diagram comments, and documentation to English.
+
+---
+
 ## [1.3.1] - 2026-11-28
 
 Standardize all skills to English default with configurable language support.
