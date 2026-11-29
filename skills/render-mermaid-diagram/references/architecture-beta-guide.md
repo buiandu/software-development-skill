@@ -40,6 +40,9 @@ Key Corollaries:
 2. **Never Create Contradictory Positioning**: If A is to the left of B, and B is to the left of C, forcing C to the left of A will break the layout.
 3. **Map the Grid First**: Sketch columns (tiers) and rows (services per tier) before authoring edge statements.
 4. **Avoid Skewed Port Pairs**: Pairs like `R:T` or `B:L` are technically valid but introduce diagonal wire bends and line crossings.
+5. **Forced Coordinate Alignment (`align row` and `align col`)**:
+   - `align row <id1> <id2> ...`: Forces the specified nodes to share the exact same horizontal baseline (identical Y coordinate).
+   - `align col <id1> <id2> ...`: Forces the specified nodes into the exact same vertical column (identical X coordinate).
 
 ## 4. Port and Junction Rules
 
