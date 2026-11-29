@@ -62,6 +62,7 @@ Render `.mmd`/`.mermaid` files, fenced `mermaid` blocks inside Markdown, or newl
 | [references/diagram-guidelines.md](references/diagram-guidelines.md) | Modern Engineering visual style, 8-color semantic palette (Light & Dark), and autonomous decision matrix |
 | [references/mermaid-cli-options.md](references/mermaid-cli-options.md) | Scale/DPI presets, theme + background pairing, sizing, SVG portability, troubleshooting |
 | [references/diagram-authoring-guide.md](references/diagram-authoring-guide.md) | Multi-diagram guide (Flowchart, Architecture-beta, Sequence, State, ER, Class), grouping rules, connection syntax cheat sheet, and safe quoting |
+| [references/architecture-beta-guide.md](references/architecture-beta-guide.md) | Comprehensive 8-point rulebook for `architecture-beta` (grid mental model, port & junction rules, group hierarchy, canonical template, pre-render checklist) |
 
 ## Execution Workflow
 

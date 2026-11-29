@@ -1,19 +1,23 @@
 architecture-beta
+    %% 1. Groups
+    group client(internet)[Client]
     group vpc(cloud)[Virtual Private Cloud]
-    group k8s(server)[Kubernetes Cluster] in vpc
+    group app(server)[Application Tier] in vpc
+    group data(database)[Data Tier] in vpc
 
-    service client(internet)[External Client]
-    junction router in vpc
+    %% 2. Services
+    service web(internet)[Web App] in client
+    service gateway(server)[API Gateway] in vpc
+    service core(server)[Core API] in app
+    service worker(server)[Worker] in app
+    service db(database)[PostgreSQL] in data
+    service mq(disk)[Queue] in data
 
-    service ingress(server)[Ingress NGINX] in k8s
-    service api(server)[API Gateway] in k8s
-    service worker(server)[Background Worker] in k8s
-    service db(database)[PostgreSQL DB] in vpc
-    service cache(disk)[Redis Cache] in vpc
+    %% 3. Main synchronous flow: Left -> Right
+    web:R --> L:gateway
+    gateway:R --> L:core
+    core:R --> L:db
 
-    client:R -- L:router
-    router:T -- L:ingress
-    ingress:R -- L:api
-    api:B -- T:worker
-    api:R -- L:cache
-    worker:R -- L:db
+    %% 4. Asynchronous flow: Top -> Bottom
+    core:B --> T:worker
+    worker:R --> L:mq

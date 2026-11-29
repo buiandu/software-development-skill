@@ -73,25 +73,40 @@ flowchart LR
 
 ---
 
-### Architecture-Beta Connection Syntax
+### Architecture-Beta Connection Syntax & Grid Mental Model
 
-In `architecture-beta`, connections are pinned to cardinal anchors (**L**eft, **R**ight, **T**op, **B**ottom) of services and junctions:
+> [!IMPORTANT]
+> **Grid Layout, Not Auto-Layout**: The layout of `architecture-beta` is driven by a strict grid. The cardinal port pairing you write *determines node position*:
+>
+> | Port Pairing | Spatial Placement Result |
+> | --- | --- |
+> | `A:R -- L:B` | B is placed to the **Right** of A |
+> | `A:B -- T:B` | B is placed **Below** A |
+> | `A:T -- B:B` | B is placed **Above** A |
+>
+> - **Primary Flow**: Choose one primary axis (e.g. Left → Right for requests, Top → Bottom for async/queues).
+> - **No Circular Positioning**: Never create contradictory positions (e.g. A left of B, B left of C, and C left of A).
+> - **Arrow Styles**: `--` (undirected), `-->` (arrow to target), `<--` (arrow to source), `<-->` (bidirectional).
+> - **Port Capacity**: Allocate only **1 line per service port** (`T`, `B`, `L`, `R`). Use `junction` nodes when branching.
 
 ```mermaid
 architecture-beta
-    service a(server)[Service A]
-    service b(server)[Service B]
-    service c(database)[Database]
-    junction junc
+    %% 1. Group & service declaration
+    group vpc(cloud)[Virtual Private Cloud]
+    service a(server)[Service A] in vpc
+    service b(server)[Service B] in vpc
+    service c(database)[Database] in vpc
+    junction junc in vpc
 
-    %% Anchor pinning: Left, Right, Top, Bottom
-    a:R -- L:junc
-    junc:T -- L:b
-    junc:B -- L:c
+    %% 2. Fan-out via junction: A to B and C
+    a:R --> L:junc
+    junc:T --> L:b
+    junc:B --> L:c
 ```
 
-- Anchor points: `T` (Top), `B` (Bottom), `L` (Left), `R` (Right).
-- Use `junction` nodes to model load balancers, message buses, or routing points without line intersections.
+- **Fan-out (1 → Many)**: Route `src:R -- L:j`, then fan out from `j:T`, `j:R`, `j:B`.
+- **Fan-in (Many → 1)**: Route multiple upstream services into one junction, then link junction to target.
+- For complete deep-dive rules, see [architecture-beta-guide.md](architecture-beta-guide.md).
 
 ---
 
@@ -212,22 +227,37 @@ flowchart TB
 
 `architecture-beta` uses an explicit hierarchy of `group` and `service` declarations:
 
-- **Syntax:** `group <id>(<icon>)[<Label>]`
-- **Nesting:** `group <child_id>(<icon>)[<Label>] in <parent_id>`
-- **Placing Services:** `service <id>(<icon>)[<Label>] in <group_id>`
-- **Supported Icons:** `cloud`, `server`, `database`, `disk`, `internet`.
+- **Declaration Order**: Always declare in order: `group` → `service` → `junction` → `edge`.
+- **Nesting**: `group <child_id>(<icon>)[<Label>] in <parent_id>`. Limit nesting to at most 2 levels.
+- **Placing Services**: `service <id>(<icon>)[<Label>] in <group_id>`.
+- **Cross-Group Connections**: Standard service-to-service links across different groups are completely valid without extra keywords.
+- **`{group}` Modifier**: Append `{group}` to a service ID (e.g. `core{group}`) *only* if you want the link line to terminate on the **group boundary border** rather than the inner service icon. Do NOT use it if you want to connect directly to the service.
+- **Maximum Scale**: Aim for **≤ 12 nodes per diagram**. For larger systems, split into distinct Context, Container, or Component diagrams.
 
 ```mermaid
 architecture-beta
+    %% 1. Groups
+    group client(internet)[Client Tier]
     group vpc(cloud)[Virtual Private Cloud]
-    group k8s(server)[Kubernetes Cluster] in vpc
+    group app(server)[Application Tier] in vpc
+    group data(database)[Data Tier] in vpc
 
-    service ing(internet)[Ingress Controller] in k8s
-    service api(server)[API Pods] in k8s
-    service db(database)[RDS Aurora] in vpc
+    %% 2. Services
+    service web(internet)[Web App] in client
+    service gateway(server)[API Gateway] in vpc
+    service core(server)[Core API] in app
+    service worker(server)[Worker] in app
+    service db(database)[PostgreSQL] in data
+    service mq(disk)[Queue] in data
 
-    ing:R -- L:api
-    api:R -- L:db
+    %% 3. Main synchronous flow (Left -> Right)
+    web:R --> L:gateway
+    gateway:R --> L:core
+    core:R --> L:db
+
+    %% 4. Async queue flow (Top -> Bottom)
+    core:B --> T:worker
+    worker:R --> L:mq
 ```
 
 ---

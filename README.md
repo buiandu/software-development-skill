@@ -114,6 +114,8 @@ Renders `.mmd` files, fenced code blocks from `.md` files, or newly created diag
 
 - **Supported Diagram Types:** Flowcharts, Architecture (`architecture-beta`), Sequence Diagrams, State Diagrams (`stateDiagram-v2`), Entity Relationship (`erDiagram`), and Class Diagrams (`classDiagram`).
 - **Connection & Arrow Cheatsheet:** Exhaustive guidance for link styles (`-->`, `-.->`, `==>`, `~~~` for invisible layout constraints, compass anchors `L`/`R`/`T`/`B`, Crow's foot cardinality, activation bars).
+- **Architecture-Beta Guide & Grid Mental Model:** Dedicated 8-point rulebook covering declaration ordering, port-driven grid positioning (`A:R -- L:B`), junction fan-out/fan-in, the `{group}` boundary modifier, and pre-render checklists.
+- **Iconify & Cloud Logos:** First-class Iconify ecosystem integration (`--icon-pack-urls`, `--icon-packs`, AWS, GCP, Azure, Docker, K8s) alongside Font Awesome and universal Unicode emojis.
 - **Architectural Grouping Rules:** Guidelines for database transaction boundaries (Outbox pattern), VPC & subnet zones, internal direction overrides (`direction TB`), architecture-beta hierarchies, and sequence boxes.
 - **3 Theme Modes:**
   - `light`: Clean `#FFFFFF` canvas, optimal for formal PRDs, printable docs, and light themes.
