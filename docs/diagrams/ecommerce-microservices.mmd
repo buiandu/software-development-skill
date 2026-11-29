@@ -24,22 +24,22 @@ architecture-beta
 
     service payment(logos:stripe)[Stripe Checkout API] in ext_tier
 
-    %% 3. Cột 1 -> 2: Client vào Gateway
+    %% 3. Ingress: Client to Gateway (Col 1 -> Col 2)
     web:R --> L:gateway
 
-    %% 4. Cột 2 -> 3: Gateway tỏa ra microservices
+    %% 4. Fan-out: Gateway & Router to Microservices (Col 2 -> Col 3)
     gateway:T -- B:router
     router:R --> L:inventory_svc
     gateway:R --> L:order_svc
 
-    %% 5. Cột 3 -> 4: Service ra Data tier (ngang hàng)
+    %% 5. Horizontal Persistence: Services to Data Tier (Col 3 -> Col 4)
     inventory_svc:R --> L:cache
     order_svc:R --> L:db
 
-    %% 6. Async: trên -> dưới
+    %% 6. Async Queue & Event Mesh: Top -> Bottom
     order_svc:B --> T:worker
     worker:R --> L:kafka
 
-    %% 7. Webhook từ Stripe (dưới -> lên, qua junction)
+    %% 7. External Webhook: Stripe via Ingress Junction (Bottom -> Top)
     payment:T -- B:j_pay
     j_pay:T --> B:gateway

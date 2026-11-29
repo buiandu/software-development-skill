@@ -1,17 +1,17 @@
-# Quy tắc vẽ `architecture-beta`
+# Architecture-Beta Authoring Guide & Grid Mental Model
 
-## 1. Cú pháp nền tảng
+## 1. Foundational Syntax
 
-- **Khai báo theo thứ tự**: group → service → junction → edge.
-- **ID** dùng `snake_case` hoặc `camelCase`, không dấu, không khoảng trắng. **Label** nằm trong `[...]` và có thể viết tiếng Việt.
-- **Mẫu edge**: `A:<cạnh nguồn> -- <cạnh đích>:B`, với cạnh là `T`, `B`, `L`, `R`.
-- **Mũi tên**: `--` không mũi tên, `-->` mũi tên về đích, `<--` về nguồn, `<-->` hai chiều.
-- **Group lồng nhau**: `group a(icon)[Tên] in b`. Nên lồng tối đa 2 cấp.
+- **Declaration Order**: Always declare elements in strict order: `group` → `service` → `junction` → `edge`.
+- **Identifiers & Labels**: IDs must use `snake_case` or `camelCase` (ASCII characters, no spaces, no accents). Human-readable labels belong inside brackets `[...]`.
+- **Edge Pattern**: `A:<source_cardinal> -- <target_cardinal>:B`, where cardinal anchors are `T` (Top), `B` (Bottom), `L` (Left), and `R` (Right).
+- **Arrow Styles**: `--` undirected link, `-->` directed arrow toward target, `<--` directed arrow toward source, `<-->` bidirectional link.
+- **Nested Groups**: `group <child_id>(<icon>)[<Label>] in <parent_id>`. Limit nesting to at most 2 levels.
 
-## 2. Icon
+## 2. Icon Ecosystem
 
-- Mặc định chỉ có 5 icon: `cloud`, `database`, `disk`, `internet`, `server`.
-- Muốn dùng `logos:...` thì phải đăng ký icon pack trước khi render:
+- **Default Built-ins (No flags needed)**: `cloud`, `database`, `disk`, `internet`, and `server`.
+- **External Iconify Packs (`logos:...`, `mdi:...`, `lucide:...`)**: Register the icon pack prior to rendering:
 
 ```js
 mermaid.registerIconPacks([
@@ -19,59 +19,59 @@ mermaid.registerIconPacks([
 ]);
 ```
 
-- Hoặc khi dùng CLI `render-mermaid.mjs`:
+- When using the CLI wrapper `render-mermaid.mjs`:
   `--icon-pack-urls "logos#https://cdn.jsdelivr.net/npm/@iconify-json/logos@1/icons.json"`
-- Tra tên icon trên [icones.js.org](https://icones.js.org), vì tên sai sẽ hiện dấu `?`.
-- Mỗi sơ đồ chỉ nên dùng một bộ icon, không trộn lẫn.
+- Search for valid icon names on [icones.js.org](https://icones.js.org); invalid names will render as a fallback `?`.
+- Stick to a single unified icon pack per diagram for visual coherence.
 
-## 3. Tư duy lưới (quy tắc quan trọng nhất)
+## 3. Grid Mental Model (The Most Critical Rule)
 
-Layout của `architecture-beta` là **lưới**, không phải auto-layout. Cặp port bạn viết *quyết định vị trí* node:
+The layout engine of `architecture-beta` is a strict **coordinate grid**, not a dynamic auto-layout engine. The cardinal port pairing you write *determines the physical node position*:
 
-| Cặp port | Kết quả |
+| Port Pairing | Placement Result |
 | --- | --- |
-| `A:R -- L:B` | B nằm bên **phải** A |
-| `A:B -- T:B` | B nằm **dưới** A |
-| `A:T -- B:B` | B nằm **trên** A |
+| `A:R -- L:B` | B is placed to the **Right** of A |
+| `A:B -- T:B` | B is placed **Below** A |
+| `A:T -- B:B` | B is placed **Above** A |
 
-Hệ quả:
+Key Corollaries:
 
-1. **Quy ước một hướng dòng chảy chính**, ví dụ trái → phải cho request, trên → dưới cho async/queue.
-2. **Không tạo vị trí mâu thuẫn**: A bên trái B, B bên trái C, rồi lại C bên trái A là sai.
-3. Nên **phác lưới trên giấy trước** (cột = tầng, hàng = service cùng tầng), sau đó mới viết edge.
-4. Hạn chế cặp port lệch như `R:T`. Nó chạy được nhưng dây dễ xoắn.
+1. **Establish a Primary Flow Axis**: Typically Left → Right for synchronous request/response pipelines, and Top → Bottom for asynchronous queues, consumers, and background events.
+2. **Never Create Contradictory Positioning**: If A is to the left of B, and B is to the left of C, forcing C to the left of A will break the layout.
+3. **Map the Grid First**: Sketch columns (tiers) and rows (services per tier) before authoring edge statements.
+4. **Avoid Skewed Port Pairs**: Pairs like `R:T` or `B:L` are technically valid but introduce diagonal wire bends and line crossings.
 
-## 4. Quy tắc port và junction
+## 4. Port and Junction Rules
 
-1. **Mỗi cạnh của một service chỉ dùng cho 1 đường.** Cần nhiều đường thì dùng junction.
-2. **Fan-out (1 → nhiều)**: đi qua junction, `src:R -- L:j`, rồi `j:T`, `j:R`, `j:B` tỏa ra.
-3. **Fan-in (nhiều → 1)**: nhiều service cùng vào một junction, rồi junction nối tới đích.
-4. Junction chỉ có 4 cạnh. Hơn 3 đường thì chia thành 2 junction.
-5. Junction nên đặt **cùng group với node nó phục vụ**, hoặc ở cấp ngoài cùng nếu nó nối nhiều group.
+1. **One Line Per Service Port**: Each cardinal anchor (`T`, `B`, `L`, `R`) of a service should receive at most 1 connection. For branching, route through a junction.
+2. **Fan-Out (1 → Many)**: Route from source to junction (`src:R -- L:j`), then radiate outward from remaining junction ports (`j:T`, `j:R`, `j:B`).
+3. **Fan-In (Many → 1)**: Route multiple upstream services into distinct junction ports, then connect the junction's output to the target service.
+4. **Junction Capacity**: Junctions have 4 ports. For more than 3 outgoing connections, chain two junctions together.
+5. **Junction Placement**: Declare junctions inside the group of the services they serve, or at the root scope if bridging across multiple groups.
 
-## 5. Quy tắc group
+## 5. Grouping Rules
 
-1. Group đại diện cho **ranh giới thật** (VPC, tier, nhóm client, dịch vụ ngoài), không dùng để trang trí.
-2. Service không thuộc group nào thì để ở cấp gốc, hoặc cho vào group cha gần nhất.
-3. **`{group}`**: thêm sau tên service (`core{group}`) chỉ khi bạn muốn dây gắn vào **viền của group** thay vì vào chính service. Chỉ dùng cho edge xuyên group và khi service đó nằm trong một group. Nếu muốn nối đúng service thì **đừng dùng**.
-4. Edge nối service ↔ service giữa 2 group khác nhau vẫn hợp lệ mà không cần `{group}`.
+1. **Semantic Boundaries Only**: Groups represent physical or logical boundaries (VPCs, clusters, security zones, external partner networks), never pure decoration.
+2. **Orphan Services**: Services without a group belong at the root scope or within their closest logical parent tier.
+3. **The `{group}` Boundary Modifier**: Appending `{group}` to a service ID (e.g. `core{group}`) forces the link to terminate at the **group boundary border** instead of the inner service icon. Only use this when modeling cross-group perimeter links; omit `{group}` when connecting directly to the service.
+4. **Direct Cross-Group Links**: Direct service-to-service links across distinct groups are fully valid without extra modifiers.
 
-## 6. Quy ước đặt tên và trình bày
+## 6. Naming and Presentation Conventions
 
-- Một dòng cho một edge, gom theo luồng và có comment `%%` ngăn cách.
-- Thứ tự edge theo luồng dữ liệu: client → gateway → service → data → external.
-- Dùng `--` cho đoạn đi vào junction và `-->` cho đoạn cuối tới đích (quy ước nhất quán).
-- Mỗi sơ đồ nên có **tối đa ~12 node**. Nhiều hơn thì tách thành nhiều sơ đồ (context, container, data flow).
+- One edge statement per line, organized into thematic phases with descriptive `%%` section comments.
+- Organize edge declarations along the data flow: Client → Ingress/Gateway → Microservices → Persistence → External.
+- Use undirected links `--` when entering a junction and directed arrows `-->` when terminating at the destination service.
+- Keep diagrams bounded to **≤ 12 nodes**. For complex platforms, decompose into Context, Container, and Component diagrams.
 
-## 7. Mẫu chuẩn
+## 7. Canonical Starter Template
 
 ```mermaid
 architecture-beta
     %% 1. Groups
-    group client(internet)[Client]
-    group vpc(cloud)[VPC]
-    group app(server)[Application] in vpc
-    group data(database)[Data] in vpc
+    group client(internet)[Client Tier]
+    group vpc(cloud)[Virtual Private Cloud]
+    group app(server)[Application Tier] in vpc
+    group data(database)[Data Tier] in vpc
 
     %% 2. Services
     service web(internet)[Web App] in client
@@ -81,38 +81,38 @@ architecture-beta
     service db(database)[PostgreSQL] in data
     service mq(disk)[Queue] in data
 
-    %% 3. Luồng chính: trái -> phải
+    %% 3. Synchronous Flow: Left -> Right
     web:R --> L:gateway
     gateway:R --> L:core
     core:R --> L:db
 
-    %% 4. Luồng async: trên -> dưới
+    %% 4. Asynchronous Flow: Top -> Bottom
     core:B --> T:worker
     worker:R --> L:mq
 ```
 
-Lưới tương ứng: cột 1 là `web`, cột 2 là `gateway`, cột 3 là `core` (trên) và `worker` (dưới), cột 4 là `db` (trên) và `mq` (dưới).
+Grid mapping: Column 1 is `web`, Column 2 is `gateway`, Column 3 is `core` (top) and `worker` (bottom), Column 4 is `db` (top) and `mq` (bottom).
 
-## 8. Checklist trước khi render
+## 8. Pre-Render Checklist
 
-- [ ] Icon pack đã đăng ký (hoặc chỉ dùng icon built-in)
-- [ ] Mỗi cạnh T/B/L/R của mỗi node chỉ có tối đa 1 edge
-- [ ] Không có vị trí mâu thuẫn trong lưới
-- [ ] `{group}` chỉ dùng khi thật sự muốn nối vào viền group
-- [ ] Mọi service đều có ít nhất 1 edge (không có node mồ côi)
-- [ ] Sơ đồ ≤ ~12 node, nếu hơn thì tách
+- [ ] Icon packs registered or using default built-ins
+- [ ] Each cardinal port (`T`, `B`, `L`, `R`) has at most 1 connection
+- [ ] No contradictory coordinate relationships in the grid
+- [ ] `{group}` is only used when deliberately linking to group borders
+- [ ] Every service has at least one edge (no orphaned nodes)
+- [ ] Diagram scale is bounded to ≤ ~12 nodes
 
-## 9. Các bẫy layout thực tế & Cách khắc phục
+## 9. Real-World Layout Traps & Solutions
 
-1. **Khung Group đè lên Group khác (Bounding Box Overlapping)**:
-   - **Nguyên nhân**: Các node của cùng một group bị đẩy sang các cột cách xa nhau, khiến bounding box của group phải giãn to và đè lên group khác.
-   - **Giải pháp**: Mỗi group/tier nên gom trọn vào một cột (hoặc khối liền kề).
-2. **Ràng buộc vị trí mâu thuẫn**:
-   - **Nguyên nhân**: Một node vừa bị bắt nằm ngang với node A (`A:R --> L:X`), vừa bị bắt nằm dọc với node B (`B:T --> B:X`) ở hàng khác.
-   - **Giải pháp**: Luôn ưu tiên nối ngang hàng đồng cấp; nếu cần chia sẻ tài nguyên thì chia qua junction.
-3. **Dịch vụ bên ngoài bị lọt vào khung VPC**:
-   - **Nguyên nhân**: Đặt service ngoài ngay dưới node trong VPC khiến bounding box của VPC bao trùm luôn service đó.
-   - **Giải pháp**: Đẩy service ngoài xuống hàng riêng hẳn bên dưới và nối vào qua một junction trung gian.
-4. **Dây dọc xuyên qua nhãn của Service**:
-   - **Hạn chế của Mermaid**: Dây đi ra từ cạnh `T` hoặc `B` có thể đi qua vùng chữ của label.
-   - **Giải pháp**: Rút ngắn text label (ví dụ `[Order Svc]` thay vì `[Order Processing Service]`), ưu tiên dây ngang (`L`/`R`), hạn chế dây dọc khi không cần thiết.
+1. **Group Bounding Box Overlap**:
+   - **Root Cause**: Nodes belonging to the same group are placed across non-adjacent columns, forcing the group's bounding box to expand and envelop neighboring groups.
+   - **Solution**: Assign each tier/group to its own dedicated vertical column or contiguous rectangular cluster.
+2. **Contradictory Position Constraints**:
+   - **Root Cause**: A single node is constrained both horizontally (`A:R --> L:X`) and vertically (`B:T --> B:X`) by services in differing rows.
+   - **Solution**: Align same-tier services horizontally, and branch shared resources through intermediate junctions.
+3. **External Services Enclosed Within Internal VPCs**:
+   - **Root Cause**: Linking an external service directly upward into a VPC gateway at an overlapping vertical coordinate pulls the external node into the VPC bounding box.
+   - **Solution**: Move external services to a separate bottom row and route through a dedicated ingress junction.
+4. **Vertical Edges Crossing Node Labels**:
+   - **Mermaid Limitation**: Lines exiting bottom ports (`B`) or entering top ports (`T`) can intersect multi-line label text.
+   - **Solution**: Use concise node labels (e.g. `[Order Svc]` instead of `[Order Processing Service]`), prioritize horizontal links (`L`/`R`), and minimize vertical cross-tier links.
