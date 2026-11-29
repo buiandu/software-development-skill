@@ -35,8 +35,16 @@ Options:
   -C, --css-file <path>         Custom CSS file for Mermaid (default: assets/mermaid.theme.css)
   -p, --puppeteer-config <path> Custom Puppeteer JSON config (auto-used on sandbox error)
       --no-font-embed           Pass --no-font-embed to mmdc for smaller SVGs
+      --icon-packs <pkg...>     Installed Iconify npm packages (e.g. @iconify-json/logos)
+      --icon-pack-urls <map...> Iconify CDN/local mappings (e.g. logos#https://cdn.jsdelivr.net/npm/@iconify-json/logos@1/icons.json)
   -h, --help                    Show this help message
 `;
+
+function splitList(val) {
+  if (!val) return [];
+  const items = Array.isArray(val) ? val : [val];
+  return items.flatMap((s) => s.split(',')).map((s) => s.trim()).filter(Boolean);
+}
 
 function slugifyHeading(text) {
   return text
@@ -134,6 +142,12 @@ function buildMmdcArgs(baseArgs, inputPath, outputPath, opts, puppeteerConfigPat
   if (opts.noFontEmbed && outputPath.endsWith('.svg')) {
     args.push('--no-font-embed');
   }
+  if (opts.iconPacks && opts.iconPacks.length > 0) {
+    args.push('--iconPacks', ...opts.iconPacks);
+  }
+  if (opts.iconPackUrls && opts.iconPackUrls.length > 0) {
+    args.push('--iconPacksNamesAndUrls', ...opts.iconPackUrls);
+  }
   if (opts.cssFile && fs.existsSync(opts.cssFile)) {
     args.push('-C', opts.cssFile);
   }
@@ -201,6 +215,8 @@ function main() {
       'css-file': { type: 'string', short: 'C', default: DEFAULT_THEME_CSS },
       'puppeteer-config': { type: 'string', short: 'p' },
       'no-font-embed': { type: 'boolean', default: false },
+      'icon-packs': { type: 'string', multiple: true },
+      'icon-pack-urls': { type: 'string', multiple: true },
       help: { type: 'boolean', short: 'h', default: false },
     },
   });
@@ -245,6 +261,8 @@ function main() {
     cssFile: values['css-file'] ? path.resolve(values['css-file']) : null,
     puppeteerConfig: values['puppeteer-config'] ? path.resolve(values['puppeteer-config']) : null,
     noFontEmbed: values['no-font-embed'],
+    iconPacks: splitList(values['icon-packs']),
+    iconPackUrls: splitList(values['icon-pack-urls']),
   };
 
   let tempDir = null;

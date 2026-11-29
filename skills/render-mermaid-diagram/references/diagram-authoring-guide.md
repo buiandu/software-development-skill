@@ -398,3 +398,86 @@ classDiagram
     Order *-- OrderItem : composition
     User "1" --> "*" Order : places
 ```
+
+---
+
+## 5. Icons and Visual Enhancements
+
+Mermaid v11+ features deep integration with the **Iconify** ecosystem alongside native Font Awesome and Unicode emojis.
+
+### 5.1 Iconify Ecosystem (`logos:*`, `mdi:*`, `lucide:*`, etc.)
+
+Mermaid uses `@iconify/utils` under the hood. Iconify offers over 200,000 vector icons across hundreds of popular icon sets.
+
+#### In `architecture-beta`
+
+- **Built-in shapes (no flags needed)**: `server`, `database`, `disk`, `cloud`, `internet`.
+- **External Iconify packs** (e.g. `logos:aws-lambda`, `logos:docker`, `logos:postgresql`, `logos:redis`):
+
+```mermaid
+architecture-beta
+    group vpc(logos:aws)[AWS Cloud VPC]
+    service api(logos:aws-lambda)[Lambda API] in vpc
+    service db(logos:aws-aurora)[Aurora DB] in vpc
+    service cache(logos:redis)[Redis Cache] in vpc
+    service storage(logos:aws-s3)[S3 Bucket] in vpc
+
+    api:R -- L:cache
+    api:B -- T:db
+    api:R -- L:storage
+```
+
+#### In `flowchart` (Node Shape Property)
+
+In flowcharts, assign an icon node using the `@{ shape: icon, icon: "prefix:icon-name" }` syntax:
+
+```mermaid
+flowchart LR
+    client[Client] --> proxy@{ shape: icon, icon: "logos:nginx" }
+    proxy --> app@{ shape: icon, icon: "logos:docker" }
+    app --> db@{ shape: icon, icon: "logos:postgresql" }
+```
+
+#### Rendering Diagrams with Iconify
+
+Because Iconify icon packs are vast, Mermaid loads them on demand. Use `render-mermaid.mjs` with `--icon-pack-urls` or `--icon-packs`:
+
+```bash
+# 1. On-the-fly via CDN (recommended, no extra npm installs needed):
+node skills/render-mermaid-diagram/scripts/render-mermaid.mjs arch.mmd \
+  --icon-pack-urls "logos#https://cdn.jsdelivr.net/npm/@iconify-json/logos@1/icons.json"
+
+# 2. Local npm package:
+npm install -D @iconify-json/logos
+node skills/render-mermaid-diagram/scripts/render-mermaid.mjs arch.mmd \
+  --icon-packs @iconify-json/logos
+```
+
+> [!NOTE]
+> **GitHub Preview vs. Pre-rendered Images**: Default GitHub Markdown previews run Mermaid in a restricted sandbox without external network access or custom JS pack registration. To ensure icons render perfectly on GitHub, GitLab, and documentation portals, **pre-render** your diagrams to `.svg` or `.png` using `render-mermaid.mjs` and embed the resulting image file.
+
+---
+
+### 5.2 Font Awesome Icons (`fa:fa-*`)
+
+Mermaid flowcharts natively embed Font Awesome Free icons directly inside node labels without additional configuration:
+
+```mermaid
+flowchart LR
+    user["fa:fa-user Customer"] --> gateway["fa:fa-shield-halved API Gateway"]
+    gateway --> db[("fa:fa-database Postgres")]
+```
+
+---
+
+### 5.3 Unicode Emojis (Universal & Zero-Dependency)
+
+Unicode emojis work out of the box in **all** Mermaid diagram types (Flowchart, Architecture, Sequence, State, GitGraph, Class, ER):
+
+| Diagram Type | Example |
+| --- | --- |
+| **Flowchart** | `user["👤 User"] --> app["⚙️ App Service"] --> db[("🗄️ Database")]` |
+| **Architecture** | `service app(server)[⚙️ API Node]` |
+| **Sequence** | `Client->>Server: 🔐 Auth Request` |
+| **State** | `[*] --> 🟡 Pending --> 🟢 Active --> 🔴 Suspended` |
+

@@ -87,7 +87,7 @@ Render `.mmd`/`.mermaid` files, fenced `mermaid` blocks inside Markdown, or newl
      --scale 3
    ```
 
-   Pass `--help` to inspect `--size`, `--background`, `--name`, `--config`, `--css-file`, and `--no-font-embed`.
+   Pass `--help` to inspect `--size`, `--background`, `--name`, `--config`, `--css-file`, `--no-font-embed`, `--icon-pack-urls`, and `--icon-packs`.
 4. **Verify rendered outputs:**
    - Confirm exit code `0` and check the printed byte sizes, PNG pixel dimensions, and SVG `viewBox`.
    - Visually inspect PNG outputs when available to catch label clipping, overlapping edges, or syntax error banners before delivering.
