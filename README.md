@@ -33,21 +33,24 @@ All skills in this repository are designed with a **consistent multilingual poli
 
 ## Installation & Setup
 
-Install using the open agent skills CLI (`npx skills`):
+Install using the open agent skills CLI (`npx skills@latest`):
 
 ### Project-Level Installation (Recommended for Teams)
 
 Installs to `.agents/skills/` (shared by universal agents) and creates symlinks for agent-specific directories:
 
 ```bash
-# Install all skills in this repository to your current project
-npx skills add buiandu/software-development-skill
+# Install a specific skill with exact version tag
+npx skills@latest add buiandu/software-development-skill@v1.3.2 \
+  --skill render-mermaid-diagram
 
-# Install a specific skill only
-npx skills add buiandu/software-development-skill --skill render-mermaid-diagram
+# Install all skills in this repository
+npx skills@latest add buiandu/software-development-skill@v1.3.2
 
 # Target specific agents explicitly
-npx skills add buiandu/software-development-skill -a claude-code -a cursor
+npx skills@latest add buiandu/software-development-skill@v1.3.2 \
+  --skill render-mermaid-diagram \
+  -a claude-code -a cursor
 ```
 
 ### Global Installation (User-Level)
@@ -55,29 +58,31 @@ npx skills add buiandu/software-development-skill -a claude-code -a cursor
 Installs to your home directory so skills are available across all local projects:
 
 ```bash
-npx skills add buiandu/software-development-skill -g
+npx skills@latest add buiandu/software-development-skill@v1.3.2 -g
 ```
 
 ---
 
 ## How to Update Installed Skills
 
-Releases are marked with `vX.Y.Z` git tags and a GitHub Release. To check which release you installed, compare your copy against the latest tag; to pin one specific release, install from its tag path:
+Releases are marked with `vX.Y.Z` git tags and a GitHub Release. To pin a specific release, use the `@vX.Y.Z` tag syntax:
 
 ```bash
-npx skills add buiandu/software-development-skill/tree/v1.3.2/skills/<skill>
+npx skills@latest add buiandu/software-development-skill@v1.3.2 \
+  --skill render-mermaid-diagram
 ```
 
 ### 1. Updating Project Skills
 
-Re-run `npx skills add` to pull the latest version from GitHub:
+Re-run `npx skills@latest add` to pull the latest version or upgrade:
 
 ```bash
-# Update all skills in the project
-npx skills add buiandu/software-development-skill
+# Update all skills in the project to latest
+npx skills@latest add buiandu/software-development-skill
 
-# Update a single skill
-npx skills add buiandu/software-development-skill --skill render-mermaid-diagram
+# Update a single skill to a specific release
+npx skills@latest add buiandu/software-development-skill@v1.3.2 \
+  --skill render-mermaid-diagram
 ```
 
 > **Symlink Mode (Default):** Updating `.agents/skills/` instantly updates all connected agents (Claude Code, Cursor, OpenCode, etc.) without extra configuration.
@@ -85,23 +90,23 @@ npx skills add buiandu/software-development-skill --skill render-mermaid-diagram
 ### 2. Updating Global Skills
 
 ```bash
-npx skills add buiandu/software-development-skill -g
+npx skills@latest add buiandu/software-development-skill@v1.3.2 -g
 ```
 
 ### 3. Listing & Managing Installed Skills
 
 ```bash
 # List all skills installed in current project
-npx skills ls
+npx skills@latest ls
 
 # List global skills
-npx skills ls -g
+npx skills@latest ls -g
 
 # Filter by agent
-npx skills ls -a cursor
+npx skills@latest ls -a cursor
 
 # Remove a skill
-npx skills rm render-mermaid-diagram
+npx skills@latest rm render-mermaid-diagram
 ```
 
 ---
