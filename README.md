@@ -15,7 +15,7 @@ A collection of open [Agent Skills](https://agentskills.io) compliant capabiliti
 | **`kanban-task-breakdown`** | Break down features into standardized Trello/Kanban tickets using Work Breakdown Structure (WBS) principles, 7-component card structure, and status workflows. | `detailed_mode` (`less`\|`normal`\|`fully`), `language` (default: `en`) | `skills/kanban-task-breakdown` |
 | **`design-thinking`** | Facilitate the 5-step Design Thinking process (Empathize, Define, Ideate, Prototype, Test) to guide users from a vague problem to a validated solution. Interactive step-by-step facilitation with HMW, SCAMPER, and Feedback Matrix frameworks. | `language` (default: `en`) | `skills/design-thinking` |
 | **`write-prd`** | Guide the user in writing a structured Product Requirement Document (mini PRD) for a feature or epic, covering persona, objective, success metrics, key capabilities, business rules, DoD, test criteria, UI/UX, and data needs. | `detailed_mode` (`less`\|`normal`\|`fully`), `language` (default: `en`) | `skills/write-prd` |
-| **`render-mermaid-diagram`** | Render `.mmd`/`.mermaid` files, fenced `mermaid` blocks in Markdown, or newly authored diagrams into crisp SVG and high-DPI PNG images via `@mermaid-js/mermaid-cli` with Modern Engineering pastel styling, 3 theme modes, and Unicode font support. | `format` (`both`\|`svg`\|`png`), `mode` (`light`\|`dark`\|`transparent`), `scale` (`1`-`4`), `language` (default: `en`) | `skills/render-mermaid-diagram` |
+| **`render-mermaid-diagram`** | Render `.mmd`/`.mermaid` files, fenced `mermaid` blocks in Markdown, or newly authored diagrams (Flowcharts, `architecture-beta`, Sequence, State, ER, Class) into crisp SVG and high-DPI PNG images via `@mermaid-js/mermaid-cli` with Modern Engineering pastel styling, 3 theme modes, and Unicode font support. | `format` (`both`\|`svg`\|`png`), `mode` (`light`\|`dark`\|`transparent`), `scale` (`1`-`4`), `language` (default: `en`) | `skills/render-mermaid-diagram` |
 
 ---
 
@@ -112,6 +112,9 @@ npx skills rm render-mermaid-diagram
 
 Renders `.mmd` files, fenced code blocks from `.md` files, or newly created diagrams to SVG and crisp high-DPI PNG images with the custom **Modern Engineering** pastel semantic palette.
 
+- **Supported Diagram Types:** Flowcharts, Architecture (`architecture-beta`), Sequence Diagrams, State Diagrams (`stateDiagram-v2`), Entity Relationship (`erDiagram`), and Class Diagrams (`classDiagram`).
+- **Connection & Arrow Cheatsheet:** Exhaustive guidance for link styles (`-->`, `-.->`, `==>`, `~~~` for invisible layout constraints, compass anchors `L`/`R`/`T`/`B`, Crow's foot cardinality, activation bars).
+- **Architectural Grouping Rules:** Guidelines for database transaction boundaries (Outbox pattern), VPC & subnet zones, internal direction overrides (`direction TB`), architecture-beta hierarchies, and sequence boxes.
 - **3 Theme Modes:**
   - `light`: Clean `#FFFFFF` canvas, optimal for formal PRDs, printable docs, and light themes.
   - `dark`: `#0F172A` Slate canvas, optimal for terminal docs and dark presentation slides.
@@ -121,11 +124,11 @@ Renders `.mmd` files, fenced code blocks from `.md` files, or newly created diag
 #### Usage Example
 
 ```bash
-# Render a diagram file into both SVG and 3x PNG with transparent canvas
+# Render a cloud architecture diagram into SVG and 3x PNG
 node skills/render-mermaid-diagram/scripts/render-mermaid.mjs \
-  skills/render-mermaid-diagram/assets/diagram-template.mmd \
+  skills/render-mermaid-diagram/assets/architecture-template.mmd \
   --out-dir ./docs/diagrams \
-  --name architecture-overview \
+  --name cloud-infrastructure \
   --mode transparent \
   --format both \
   --scale 3
@@ -299,7 +302,8 @@ software-development-skill/
 │           ├── mermaid-config.dark.json # Dark theme configuration
 │           ├── mermaid.theme.css        # Rounded nodes & clean styling CSS
 │           ├── puppeteer-config.json    # Chromium sandbox fallback configuration
-│           └── diagram-template.mmd     # Starter template with 8 semantic classes
+│           ├── diagram-template.mmd     # Starter template with 8 semantic classes
+│           └── architecture-template.mmd # Starter cloud architecture-beta template
 ├── .skills.json                         # Ecosystem package manifest
 ├── CHANGELOG.md                         # Release history and version tracking
 ├── CONTRIBUTING.md                      # Contribution guidelines

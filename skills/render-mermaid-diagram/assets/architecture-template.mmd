@@ -1,0 +1,19 @@
+architecture-beta
+    group vpc(cloud)[Virtual Private Cloud]
+    group k8s(server)[Kubernetes Cluster] in vpc
+
+    service client(internet)[External Client]
+    junction router in vpc
+
+    service ingress(server)[Ingress NGINX] in k8s
+    service api(server)[API Gateway] in k8s
+    service worker(server)[Background Worker] in k8s
+    service db(database)[PostgreSQL DB] in vpc
+    service cache(disk)[Redis Cache] in vpc
+
+    client:R -- L:router
+    router:T -- L:ingress
+    ingress:R -- L:api
+    api:B -- T:worker
+    api:R -- L:cache
+    worker:R -- L:db

@@ -81,20 +81,28 @@ User explicit request?
         └── Choose "dark" (#0F172A matches terminal and Grafana/Datadog UI)
 ```
 
-## 5. Layout & Node Shape Rules
+## 5. Layout, Grouping & Connection Rules
 
 - **Direction:**
   - Use top-to-bottom (`flowchart TD`) for deep transaction steps, multistage pipelines, or complex decision logic.
-  - Use left-to-right (`flowchart LR`) for simple request-response sequences or service topology.
+  - Use left-to-right (`flowchart LR`) for simple request-response sequences, architecture overviews, or service topology.
 - **Node Shapes:**
   - Rectangles `["..."]` for services, processing steps, and components.
   - Cylinders `[("...")]` for databases, tables, and persistent storage.
   - Diamonds `{"...?"}` for decisions and conditional branches.
-- **Connections:**
-  - Solid arrows (`-->`) for synchronous / primary execution flows.
-  - Dashed arrows (`-.->`) for asynchronous events, signals, or evidence hints.
-  - Quote edge labels when they contain special characters: `-->|"Commit claim"|`.
-- **Subgraphs:** Group transaction boundaries, thread pools, or distinct services inside `subgraph`.
+- **Connection Semantics ("Nối như nào"):**
+  - Solid arrows (`-->`) for synchronous / in-transaction calls.
+  - Dashed arrows (`-.->`) for asynchronous events, message queue notifications, evidence hints, or background worker claims.
+  - Thick arrows (`==>`) for high-volume streaming or heavy data pipelines.
+  - Invisible links (`~~~`) for rank alignment and vertical spacing control without rendering a visible line.
+  - Always quote edge labels with special characters: `-->|"POST /order (201)"|`.
+  - In `architecture-beta`, pin compass anchors: `service1:R -- L:service2`.
+- **Grouping Semantics ("Quy tắc Grouping"):**
+  - **Transaction Boundaries:** Enclose database operations committing together inside `subgraph TX["Transaction 01 · Name"]`.
+  - **Subnetwork / VPC Tiers:** Group services by network zone (DMZ, Private Subnet, Cloud).
+  - **Internal Direction:** Use `direction TB` or `direction LR` as the first statement inside a subgraph to control local layout without altering global direction.
+  - **Architecture Groups:** In `architecture-beta`, use `group id(icon)[Label]` and nest with `group child(icon)[Label] in parent`.
+- For the complete connection cheat sheet and multi-diagram authoring syntax, see [references/diagram-authoring-guide.md](diagram-authoring-guide.md).
 
 ## 6. Quality Gate for Agents
 

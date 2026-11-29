@@ -58,9 +58,10 @@ Render `.mmd`/`.mermaid` files, fenced `mermaid` blocks inside Markdown, or newl
 | [assets/mermaid.theme.css](assets/mermaid.theme.css) | Custom CSS with rounded nodes (`rx: 8px`), dashed cluster borders, and clean typography |
 | [assets/puppeteer-config.json](assets/puppeteer-config.json) | Chromium `--no-sandbox` args for Docker, CI, and restricted Linux sandboxes |
 | [assets/diagram-template.mmd](assets/diagram-template.mmd) | Starter `.mmd` template preconfigured with the 8 semantic `classDef` styles |
+| [assets/architecture-template.mmd](assets/architecture-template.mmd) | Starter `.mmd` template for cloud infrastructure using Mermaid `architecture-beta` syntax |
 | [references/diagram-guidelines.md](references/diagram-guidelines.md) | Modern Engineering visual style, 8-color semantic palette (Light & Dark), and autonomous decision matrix |
 | [references/mermaid-cli-options.md](references/mermaid-cli-options.md) | Scale/DPI presets, theme + background pairing, sizing, SVG portability, troubleshooting |
-| [references/diagram-authoring-guide.md](references/diagram-authoring-guide.md) | Diagram selection, syntax traps, Unicode quoting rules, layout tips |
+| [references/diagram-authoring-guide.md](references/diagram-authoring-guide.md) | Multi-diagram guide (Flowchart, Architecture-beta, Sequence, State, ER, Class), grouping rules, connection syntax cheat sheet, and safe quoting |
 
 ## Execution Workflow
 
@@ -68,7 +69,7 @@ Render `.mmd`/`.mermaid` files, fenced `mermaid` blocks inside Markdown, or newl
    - **Language handling:** Default is English (`en`). If user specifies another language (such as Vietnamese `vi`), author all node labels and descriptions in that language while preserving ASCII node IDs.
    - **Existing `.mmd`/`.mermaid` file:** Use it directly.
    - **Existing `.md` file:** Pass the `.md` file to the wrapper script; it extracts each `mermaid` block and names outputs sequentially by nearest heading (`01-section-slug.svg`, `01-section-slug.png`).
-   - **User description (no file yet):** Consult [references/diagram-authoring-guide.md](references/diagram-authoring-guide.md), write a `.mmd` file using ASCII node IDs and double-quoted labels using [assets/diagram-template.mmd](assets/diagram-template.mmd) as a starter, then render it.
+   - **User description (no file yet):** Consult [references/diagram-authoring-guide.md](references/diagram-authoring-guide.md) to select the diagram type (Flowchart, Architecture, Sequence, State, ER, Class). For business/system flows, use [assets/diagram-template.mmd](assets/diagram-template.mmd); for cloud/network architecture, use [assets/architecture-template.mmd](assets/architecture-template.mmd). Write a `.mmd` file using ASCII node IDs and double-quoted labels, then render it.
 2. **Autonomous Theme Mode Decision:**
    - Follow [references/diagram-guidelines.md](references/diagram-guidelines.md) to choose `--mode`:
      - **Explicit user request:** Follow the requested mode (`dark`, `light`, or `transparent`).
