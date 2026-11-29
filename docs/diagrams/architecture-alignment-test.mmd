@@ -8,8 +8,8 @@ architecture-beta
     group ext_tier(logos:google)[Identity]
 
     %% 2. Services & Junctions
-    service web(logos:react)[Console] in client_tier
     service mock(logos:react)[Mock Web] in client_tier
+    service web(logos:react)[Console] in client_tier
 
     junction router in edge_tier
     service gateway(logos:nginx)[nginx] in edge_tier
@@ -18,32 +18,36 @@ architecture-beta
     service api(logos:nestjs)[API] in app_tier
     service worker(logos:nodejs-icon)[Worker] in app_tier
 
+    service s3(logos:aws-s3)[S3] in data_tier
     service db(logos:postgresql)[PG] in data_tier
     service cache(logos:redis)[Redis] in data_tier
-    service s3(logos:aws-s3)[S3] in data_tier
 
     service oauth(logos:google)[Login] in ext_tier
 
-    %% 3. Ingress: clients and channels to gateway/router (Col 1 -> Col 2)
-    web:R --> L:gateway
+    %% 3. Ingress: clients to edge tier (Row 1 and Row 2)
     mock:R --> L:router
+    web:R --> L:gateway
 
-    %% 4. Fan-out: gateway and router to core services (Col 2 -> Col 3)
-    gateway:T -- B:router
-    router:R --> L:api
-    gateway:R --> L:worker
+    %% 4. Edge routing: router feeds gateway, gateway drives api
+    router:B --> T:gateway
+    gateway:R --> L:api
 
-    %% 5. Persistence: services to data tier (Col 3 -> Col 4)
+    %% 5. Persistence: API to DB and S3, Worker to Cache
     api:R --> L:db
     api:T --> L:s3
     worker:R --> L:cache
 
-    %% 6. Async delivery: API -> worker
+    %% 6. Async dispatch: API to Worker
     api:B --> T:worker
 
-    %% 7. External identity via ingress junction (Bottom -> Top)
-    oauth:T -- B:j_events
+    %% 7. Identity Webhook: OAuth vertical into edge junction to gateway
+    oauth:T --> B:j_events
     j_events:T --> B:gateway
 
-    %% 8. Row alignment
+    %% 8. Coordinate Grid Alignments
+    align row mock router s3
     align row web gateway api db
+    align row j_events worker cache
+    align column router gateway j_events oauth
+    align column api worker
+    align column s3 db cache
